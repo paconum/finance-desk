@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14243a">
+<meta name="description" content="Personal Finance and Debt Tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Finance Desk | บริหารการเงินส่วนบุคคล</title>
+<style>
+:root{--bg:#f3f6fa;--panel:#fff;--ink:#17263c;--muted:#718096;--line:#e4eaf1;--nav:#14243a;--blue:#2764d8;--blue2:#eaf1ff;--green:#16865b;--red:#c34444;--amber:#a96b12;--shadow:0 8px 26px rgba(24,44,74,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.sidebar{background:var(--nav);color:#eaf0f8;padding:24px 16px;display:flex;flex-direction:column;gap:22px}.brand{font-size:19px;font-weight:750;letter-spacing:.2px;padding:0 10px}.brand small{display:block;color:#9fb0c6;font-size:11px;font-weight:500;letter-spacing:1.2px;margin-top:3px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#c5d0df;text-align:left;padding:11px 12px;border-radius:9px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#263b57;color:#fff}.nav .ico{width:20px;text-align:center}.side-note{margin-top:auto;color:#9fb0c6;font-size:12px;padding:10px}.main{min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}.topbar h1{font-size:18px;margin:0}.top-actions{display:flex;align-items:center;gap:10px}.content{max-width:1440px;margin:auto;padding:26px 30px 48px}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:22px}.page-head h2{margin:0;font-size:24px}.page-head p{margin:5px 0 0;color:var(--muted)}.grid{display:grid;gap:16px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);min-width:0}.metric-label{color:var(--muted);font-size:13px}.metric-value{font-size:25px;font-weight:750;margin:8px 0 3px;letter-spacing:-.5px;overflow-wrap:anywhere}.metric-foot{font-size:12px;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}.blue{color:var(--blue)}.two-col{grid-template-columns:1.25fr .75fr}.three-col{grid-template-columns:repeat(3,minmax(0,1fr))}.section-title{font-size:16px;font-weight:700;margin:0 0 14px}.muted{color:var(--muted)}.empty{padding:30px 12px;text-align:center;color:var(--muted)}.bar-row{display:grid;grid-template-columns:110px 1fr 100px;gap:10px;align-items:center;margin:14px 0;font-size:13px}.bar{height:9px;background:#edf1f6;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--blue);border-radius:20px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:600;background:#fbfcfe}td.num,th.num{text-align:right}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:9px;font-weight:600}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.danger{color:var(--red)}.btn.small{font-size:12px;padding:6px 9px}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:5px}.field label{font-size:13px;color:#526176;font-weight:600}.field input,.field select{width:100%;padding:10px 11px;border:1px solid #dce3ec;border-radius:8px;background:#fff;color:var(--ink);min-width:0}.field input:focus,.field select:focus{outline:2px solid #c9d9ff;border-color:#8eafff}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.hidden{display:none!important}.pill{display:inline-block;padding:3px 8px;border-radius:30px;background:#edf3ff;color:#315fb2;font-size:11px}.notice{background:#fff8e9;border:1px solid #f3dfb7;padding:12px 14px;border-radius:10px;color:#78551d;font-size:13px;margin-bottom:16px}.progress{height:8px;background:#edf1f6;border-radius:10px;overflow:hidden}.progress span{height:100%;display:block;background:var(--green)}.month-controls{display:flex;gap:8px;align-items:center}.month-controls input{border:1px solid var(--line);padding:8px;border-radius:8px}.mobile-menu{display:none}.footer-note{font-size:12px;color:var(--muted);margin-top:16px}.modal-backdrop{position:fixed;inset:0;background:#0c1a2c88;display:grid;place-items:center;padding:18px;z-index:20}.modal{width:min(650px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 70px #0003}.modal h3{margin:0 0 16px}.toast{position:fixed;bottom:20px;right:20px;background:#14243a;color:white;padding:11px 16px;border-radius:9px;z-index:30;box-shadow:var(--shadow)}
+@media(max-width:1050px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}}
+@media(max-width:720px){.app{display:block}.sidebar{position:fixed;left:-270px;top:0;bottom:0;width:248px;z-index:15;transition:left .2s}.sidebar.open{left:0}.topbar{height:62px;padding:0 16px}.mobile-menu{display:inline-flex}.content{padding:20px 14px 34px}.page-head{align-items:flex-start;flex-direction:column}.metrics{gap:10px}.metric-value{font-size:21px}.card{padding:15px}.three-col{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.bar-row{grid-template-columns:85px 1fr 82px}.top-actions .hide-mobile{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">FINANCE DESK<small>PERSONAL FINANCE MANAGER</small></div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span> ภาพรวมการเงิน</button>
+    <button data-page="income"><span class="ico">↗</span> รายรับ</button>
+    <button data-page="expenses"><span class="ico">↘</span> ค่าใช้จ่าย</button>
+    <button data-page="debts"><span class="ico">▤</span> ภาระหนี้</button>
+    <button data-page="schedule"><span class="ico">▦</span> ตารางผ่อนชำระ</button>
+    <button data-page="settings"><span class="ico">⚙</span> ตั้งค่าและสำรองข้อมูล</button>
+  </nav>
+  <div class="side-note">ข้อมูลจัดเก็บในอุปกรณ์นี้<br>ควรสำรองข้อมูลเป็นระยะ</div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px"><button class="btn mobile-menu" id="menuBtn">☰</button><h1 id="topTitle">ภาพรวมการเงิน</h1></div>
+  <div class="top-actions"><span class="muted hide-mobile" id="today"></span><button class="btn primary" id="quickAdd">＋ เพิ่มรายการ</button></div>
+</header>
+<div class="content">
+<section id="page-dashboard">
+  <div class="page-head"><div><h2>ภาพรวมการเงิน</h2><p>สรุปรายรับ รายจ่าย ภาระผ่อน และสถานะหนี้ของคุณ</p></div><div class="month-controls"><label class="muted" for="dashMonth">เดือน</label><input type="month" id="dashMonth"></div></div>
+  <div class="grid metrics">
+    <div class="card"><div class="metric-label">รายรับสุทธิเดือนนี้</div><div class="metric-value positive" id="mIncome">฿0.00</div><div class="metric-foot">รายรับทั้งหมดหักรายการหักจากเงินเดือน</div></div>
+    <div class="card"><div class="metric-label">ค่าใช้จ่ายประจำและผันแปร</div><div class="metric-value" id="mExpenses">฿0.00</div><div class="metric-foot">ไม่รวมค่างวดหนี้</div></div>
+    <div class="card"><div class="metric-label">ภาระผ่อนเดือนนี้</div><div class="metric-value negative" id="mDebtPayment">฿0.00</div><div class="metric-foot">ค่างวดและยอดโปะที่วางแผนไว้</div></div>
+    <div class="card"><div class="metric-label">เงินคงเหลือประมาณการ</div><div class="metric-value blue" id="mBalance">฿0.00</div><div class="metric-foot">รายรับสุทธิ − ค่าใช้จ่าย − ภาระผ่อน</div></div>
+  </div>
+  <div class="grid two-col">
+    <div class="card"><h3 class="section-title">ภาระหนี้คงเหลือ</h3><div class="metric-value" id="totalPrincipal">฿0.00</div><div class="metric-foot" id="debtCount">ยังไม่มีรายการหนี้</div><div style="margin-top:18px" id="debtBars"><div class="empty">เพิ่มรายการหนี้เพื่อดูสัดส่วนภาระหนี้</div></div></div>
+    <div class="card"><h3 class="section-title">สถานะการเงินเดือนนี้</h3><div id="healthSummary" class="empty">เพิ่มข้อมูลรายรับและค่าใช้จ่ายเพื่อดูสรุป</div><div class="footer-note">ตัวเลขเป็นประมาณการตามข้อมูลที่บันทึกในระบบ</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3 class="section-title">รายการหนี้และกำหนดหมดโดยประมาณ</h3><div class="table-wrap" id="dashboardDebts"><div class="empty">ยังไม่มีรายการหนี้</div></div></div>
+</section>
+<section id="page-income" class="hidden">
+  <div class="page-head"><div><h2>รายรับ</h2><p>บันทึกเงินเดือน OT โบนัส และรายรับอื่น ๆ</p></div><button class="btn primary" data-add="income">＋ เพิ่มรายรับ</button></div>
+  <div class="card"><div class="table-wrap" id="incomeTable"></div></div>
+</section>
+<section id="page-expenses" class="hidden">
+  <div class="page-head"><div><h2>ค่าใช้จ่าย</h2><p>บันทึกค่าใช้จ่ายประจำและค่าใช้จ่ายผันแปร</p></div><button class="btn primary" data-add="expense">＋ เพิ่มค่าใช้จ่าย</button></div>
+  <div class="card"><div class="table-wrap" id="expenseTable"></div></div>
+</section>
+<section id="page-debts" class="hidden">
+  <div class="page-head"><div><h2>ภาระหนี้</h2><p>บันทึกเงินต้น ดอกเบี้ย ค่างวด และยอดโปะ</p></div><button class="btn primary" data-add="debt">＋ เพิ่มหนี้</button></div>
+  <div class="notice">กรอก “เงินต้นคงเหลือปัจจุบัน” จากแอปธนาคารหรือใบแจ้งยอด ไม่ควรใช้ค่างวด × จำนวนงวดแทนเงินต้นคงเหลือ ระบบจะประมาณการดอกเบี้ยรายเดือนจากอัตราต่อปีที่ระบุ</div>
+  <div class="card"><div class="table-wrap" id="debtTable"></div></div>
+</section>
+<section id="page-schedule" class="hidden">
+  <div class="page-head"><div><h2>ตารางผ่อนชำระ</h2><p>คาดการณ์ยอดชำระ ดอกเบี้ย เงินต้น และเดือนที่หมดหนี้</p></div><div class="month-controls"><label class="muted">เริ่มคำนวณ</label><input type="month" id="scheduleStart"></div></div>
+  <div class="notice">การคำนวณนี้เป็นประมาณการแบบลดต้นลดดอก: ดอกเบี้ยรายเดือน = เงินต้นต้นงวด × (อัตราดอกเบี้ยต่อปี ÷ 12) ÷ 100 และถือว่าชำระปลายเดือน โปรดตรวจสอบวิธีคิดจริงกับเจ้าหนี้</div>
+  <div class="card"><div class="table-wrap" id="scheduleTable"><div class="empty">เพิ่มหนี้พร้อมยอดเงินต้นและค่างวดเพื่อสร้างตาราง</div></div></div>
+</section>
+<section id="page-settings" class="hidden">
+  <div class="page-head"><div><h2>ตั้งค่าและสำรองข้อมูล</h2><p>ข้อมูลเก็บไว้ในเบราว์เซอร์ของอุปกรณ์นี้</p></div></div>
+  <div class="grid two-col">
+    <div class="card"><h3 class="section-title">ข้อมูลส่วนบุคคล</h3><div class="form-grid"><div class="field"><label>สกุลเงิน</label><select id="currency"><option value="THB">บาทไทย (THB)</option></select></div><div class="field"><label>ชื่อแสดงผล</label><input id="userName" placeholder="เช่น My Finance"></div></div><div class="form-actions"><button class="btn primary" id="saveSettings">บันทึกการตั้งค่า</button></div></div>
+    <div class="card"><h3 class="section-title">สำรองและกู้คืนข้อมูล</h3><p class="muted" style="font-size:13px">ส่งออกข้อมูลเป็นไฟล์ JSON เพื่อเก็บสำรอง หรือนำไฟล์เดิมกลับมาใช้บนอุปกรณ์อื่น</p><div class="actions"><button class="btn primary" id="exportData">ส่งออกข้อมูล JSON</button><label class="btn" for="importFile">นำเข้าข้อมูล JSON</label><input class="hidden" type="file" id="importFile" accept="application/json"></div><p class="footer-note">ข้อมูลไม่ได้ส่งไปยังเซิร์ฟเวอร์ใด ๆ หากล้างข้อมูลเว็บไซต์หรือเปลี่ยนอุปกรณ์ ข้อมูลอาจหายได้หากไม่ได้สำรองไว้</p></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3 class="section-title">ล้างข้อมูลทั้งหมด</h3><p class="muted">ลบรายรับ ค่าใช้จ่าย และรายการหนี้ทั้งหมดออกจากอุปกรณ์นี้</p><button class="btn danger" id="clearData">ล้างข้อมูลทั้งหมด</button></div>
+</section>
+</div>
+</main>
+</div>
+<div id="modalRoot"></div><div id="toastRoot"></div>
+<script>
+const KEY='finance-desk-v1';
+const blank=()=>({income:[],expenses:[],debts:[],settings:{currency:'THB',userName:'Finance Desk'}});
+let data=load();
+function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return blank()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+const fmt=n=>'฿'+Number(n||0).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=v=>Math.max(0,Number(v)||0);
+const monthNow=()=>new Date().toISOString().slice(0,7);
+const addMonths=(ym,n)=>{let [y,m]=ym.split('-').map(Number);let d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const monthLabel=ym=>{if(!ym)return '-';let [y,m]=ym.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('th-TH',{month:'short',year:'numeric'})};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){let r=document.getElementById('toastRoot');r.innerHTML='<div class="toast">'+esc(s)+'</div>';setTimeout(()=>r.innerHTML='',2600)}
+function calcDebt(d,startMonth){
+ let bal=num(d.balance), rate=num(d.rate)/1200, pay=num(d.payment), extra=num(d.extra), rows=[], month=startMonth, safety=0;
+ if(!bal||!pay)return {rows,remaining:bal,payoff:null,totalInterest:0};
+ while(bal>0.005 && safety++<1200){
+  let interest=bal*rate, due=bal+interest, scheduled=Math.min(pay,due), add=Math.min(extra,Math.max(0,due-scheduled)), total=scheduled+add, principal=Math.min(bal,Math.max(0,total-interest));
+  if(total<=interest+0.000001){rows.push({month,opening:bal,interest,payment:total,principal:0,closing:bal});return {rows,remaining:bal,payoff:null,totalInterest:rows.reduce((a,x)=>a+x.interest,0),warning:'ค่างวดไม่พอตัดดอกเบี้ย'};}
+  let closing=Math.max(0,bal-principal);
+  rows.push({month,opening:bal,interest,payment:total,principal,closing});
+  bal=closing;month=addMonths(month,1);
+ }
+ return {rows,remaining:bal,payoff:bal<=.005?rows.at(-1)?.month:null,totalInterest:rows.reduce((a,x)=>a+x.interest,0)};
+}
+function incomeFor(m){return data.income.filter(x=>x.month===m).reduce((a,x)=>a+x.amount,0)}
+function expensesFor(m){return data.expenses.filter(x=>x.month===m).reduce((a,x)=>a+x.amount,0)}
+function debtMonth(m){return data.debts.reduce((a,d)=>{let c=calcDebt(d,m);let row=c.rows.find(x=>x.month===m);return a+(row?.payment||0)},0)}
+function showPage(p){document.querySelectorAll('[id^="page-"]').forEach(x=>x.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let names={dashboard:'ภาพรวมการเงิน',income:'รายรับ',expenses:'ค่าใช้จ่าย',debts:'ภาระหนี้',schedule:'ตารางผ่อนชำระ',settings:'ตั้งค่าและสำรองข้อมูล'};document.getElementById('topTitle').textContent=names[p];document.getElementById('sidebar').classList.remove('open')}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+document.getElementById('today').textContent=new Date().toLocaleDateString('th-TH',{dateStyle:'medium'});
+document.getElementById('dashMonth').value=monthNow();document.getElementById('scheduleStart').value=monthNow();
+document.getElementById('dashMonth').onchange=renderDashboard;document.getElementById('scheduleStart').onchange=renderSchedule;
+document.getElementById('quickAdd').onclick=()=>openModal('income');
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>openModal(b.dataset.add));
+function render(){
+ renderDashboard();renderIncome();renderExpenses();renderDebts();renderSchedule();
+ document.getElementById('currency').value=data.settings.currency||'THB';document.getElementById('userName').value=data.settings.userName||'';
+}
+function renderDashboard(){
+ let m=document.getElementById('dashMonth').value||monthNow(), inc=incomeFor(m), exp=expensesFor(m), debt=debtMonth(m), balance=inc-exp-debt;
+ document.getElementById('mIncome').textContent=fmt(inc);document.getElementById('mExpenses').textContent=fmt(exp);document.getElementById('mDebtPayment').textContent=fmt(debt);document.getElementById('mBalance').textContent=fmt(balance);document.getElementById('mBalance').className='metric-value '+(balance>=0?'positive':'negative');
+ let total=data.debts.reduce((a,d)=>a+num(d.balance),0);document.getElementById('totalPrincipal').textContent=fmt(total);document.getElementById('debtCount').textContent=data.debts.length?data.debts.length+' รายการหนี้ · ยอดเงินต้นเริ่มต้นตามข้อมูลที่กรอก':'ยังไม่มีรายการหนี้';
+ let bars=document.getElementById('debtBars');bars.innerHTML=data.debts.length?data.debts.map(d=>`<div class="bar-row"><span>${esc(d.name)}</span><div class="bar"><span style="width:${total?Math.max(2,num(d.balance)/total*100):0}%"></span></div><b style="text-align:right">${fmt(d.balance)}</b></div>`).join(''):'<div class="empty">เพิ่มรายการหนี้เพื่อดูสัดส่วนภาระหนี้</div>';
+ let ratio=inc?debt/inc*100:0;document.getElementById('healthSummary').innerHTML=`<div class="bar-row"><span>ภาระหนี้/รายรับ</span><div class="bar"><span style="width:${Math.min(100,ratio)}%;background:${ratio>40?'#c34444':'#16865b'}"></span></div><b>${ratio.toFixed(1)}%</b></div><p>รายรับสุทธิ ${fmt(inc)}</p><p>ค่าใช้จ่ายรวมภาระหนี้ ${fmt(exp+debt)}</p><p class="${balance>=0?'positive':'negative'}"><b>${balance>=0?'เงินเหลือ':'รายจ่ายเกินรายรับ'} ${fmt(Math.abs(balance))}</b></p>`;
+ let rows=data.debts.map(d=>({d,c:calcDebt(d,m)}));document.getElementById('dashboardDebts').innerHTML=rows.length?`<table><thead><tr><th>รายการหนี้</th><th class="num">เงินต้นปัจจุบัน</th><th class="num">ค่างวด/เดือน</th><th>หมดโดยประมาณ</th></tr></thead><tbody>${rows.map(({d,c})=>`<tr><td>${esc(d.name)}</td><td class="num">${fmt(d.balance)}</td><td class="num">${fmt(d.payment)}</td><td>${c.payoff?monthLabel(c.payoff):'<span class="negative">คำนวณไม่ได้</span>'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">ยังไม่มีรายการหนี้</div>';
+}
+function tableItems(items,type){
+ if(!items.length)return '<div class="empty">ยังไม่มีข้อมูล กดปุ่มเพิ่มรายการเพื่อเริ่มต้น</div>';
+ let isDebt=type==='debt';
+ return `<table><thead><tr>${(isDebt?['ชื่อหนี้','เงินต้นคงเหลือ','ดอกเบี้ย/ปี','ค่างวด','โปะเพิ่ม/เดือน','หมดโดยประมาณ','']:['รายการ','หมวดหมู่','เดือน','จำนวนเงิน','']).map((x,i)=>`<th class="${!isDebt&&i===3?'num':''}">${x}</th>`).join('')}</tr></thead><tbody>${items.map(x=>isDebt?`<tr><td><b>${esc(x.name)}</b><div class="muted">${esc(x.kind||'')}</div></td><td class="num">${fmt(x.balance)}</td><td class="num">${num(x.rate).toFixed(2)}%</td><td class="num">${fmt(x.payment)}</td><td class="num">${fmt(x.extra)}</td><td>${calcDebt(x,document.getElementById('scheduleStart').value||monthNow()).payoff?monthLabel(calcDebt(x,document.getElementById('scheduleStart').value||monthNow()).payoff):'—'}</td><td><button class="btn small" onclick="editItem('debt','${x.id}')">แก้ไข</button> <button class="btn small danger" onclick="deleteItem('debt','${x.id}')">ลบ</button></td></tr>`:`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.category||'-')}</td><td>${monthLabel(x.month)}</td><td class="num">${fmt(x.amount)}</td><td><button class="btn small" onclick="editItem('${type}','${x.id}')">แก้ไข</button> <button class="btn small danger" onclick="deleteItem('${type}','${x.id}')">ลบ</button></td></tr>`).join('')}</tbody></table>`;
+}
+function renderIncome(){document.getElementById('incomeTable').innerHTML=tableItems(data.income,'income')}
+function renderExpenses(){document.getElementById('expenseTable').innerHTML=tableItems(data.expenses,'expense')}
+function renderDebts(){document.getElementById('debtTable').innerHTML=tableItems(data.debts,'debt')}
+function renderSchedule(){
+ let start=document.getElementById('scheduleStart').value||monthNow(), all=data.debts.map(d=>({d,c:calcDebt(d,start)}));
+ if(!all.length){document.getElementById('scheduleTable').innerHTML='<div class="empty">เพิ่มหนี้พร้อมยอดเงินต้นและค่างวดเพื่อสร้างตาราง</div>';return}
+ let months={};all.forEach(({d,c})=>c.rows.forEach(r=>{if(!months[r.month])months[r.month]={payment:0,interest:0,principal:0,closing:0,items:0};months[r.month].payment+=r.payment;months[r.month].interest+=r.interest;months[r.month].principal+=r.principal;months[r.month].closing+=r.closing;months[r.month].items++}));
+ let keys=Object.keys(months).sort();let totals=all.reduce((a,x)=>({interest:a.interest+x.c.totalInterest,months:Math.max(a.months,x.c.rows.length)}),{interest:0,months:0});
+ document.getElementById('scheduleTable').innerHTML=`<div class="grid three-col" style="margin-bottom:16px"><div><div class="metric-label">ดอกเบี้ยรวมโดยประมาณ</div><b>${fmt(totals.interest)}</b></div><div><div class="metric-label">ระยะเวลาสูงสุด</div><b>${totals.months} เดือน</b></div><div><div class="metric-label">หนี้ที่คำนวณได้</div><b>${all.length} รายการ</b></div></div><table><thead><tr><th>เดือน</th><th class="num">ยอดชำระรวม</th><th class="num">ดอกเบี้ย</th><th class="num">ตัดเงินต้น</th><th class="num">เงินต้นคงเหลือ*</th></tr></thead><tbody>${keys.map(k=>`<tr><td>${monthLabel(k)}</td><td class="num">${fmt(months[k].payment)}</td><td class="num">${fmt(months[k].interest)}</td><td class="num">${fmt(months[k].principal)}</td><td class="num">${fmt(months[k].closing)}</td></tr>`).join('')}</tbody></table><p class="footer-note">*ยอดเงินต้นคงเหลือเป็นผลรวมของรายการที่ยังมีตารางคำนวณในเดือนนั้น และอาจไม่รวมรายการที่ปิดก่อนเดือนดังกล่าว</p>`;
+}
+function openModal(type,item=null){
+ let edit=!!item, title={income:'รายรับ',expense:'ค่าใช้จ่าย',debt:'ภาระหนี้'}[type], fields='';
+ if(type==='debt')fields=`<div class="field"><label>ชื่อหนี้ *</label><input name="name" required value="${esc(item?.name||'')}" placeholder="เช่น สินเชื่อรถยนต์"></div><div class="field"><label>ประเภทหนี้</label><input name="kind" value="${esc(item?.kind||'')}" placeholder="เช่น รถยนต์ / บัตรกดเงินสด"></div><div class="field"><label>เงินต้นคงเหลือปัจจุบัน (บาท) *</label><input name="balance" type="number" min="0.01" step="0.01" required value="${item?.balance??''}"></div><div class="field"><label>อัตราดอกเบี้ยต่อปี (%)</label><input name="rate" type="number" min="0" step="0.01" value="${item?.rate??0}"></div><div class="field"><label>ค่างวดปกติต่อเดือน (บาท) *</label><input name="payment" type="number" min="0.01" step="0.01" required value="${item?.payment??''}"></div><div class="field"><label>ยอดโปะเพิ่มต่อเดือน (บาท)</label><input name="extra" type="number" min="0" step="0.01" value="${item?.extra??0}"></div><div class="field"><label>วันเริ่มคำนวณ (เดือน)</label><input name="start" type="month" value="${item?.start||monthNow()}"></div><div class="field"><label>หมายเหตุ</label><input name="note" value="${esc(item?.note||'')}" placeholder="เช่น ดอกเบี้ยคงที่ / ลดต้นลดดอก"></div><div class="notice" style="grid-column:1/-1;margin:0">หากสินเชื่อคิดดอกเบี้ยแบบ Flat Rate หรือมีค่าธรรมเนียม/เงื่อนไขโปะพิเศษ ผลคำนวณจะต่างจากประมาณการนี้</div>`;
+ else fields=`<div class="field"><label>ชื่อรายการ *</label><input name="name" required value="${esc(item?.name||'')}" placeholder="${type==='income'?'เช่น เงินเดือน':'เช่น ค่าเช่าห้อง'}"></div><div class="field"><label>หมวดหมู่</label><input name="category" value="${esc(item?.category||'')}" placeholder="${type==='income'?'เงินเดือน / OT / โบนัส':'ที่พัก / อาหาร / เดินทาง'}"></div><div class="field"><label>จำนวนเงิน (บาท) *</label><input name="amount" type="number" min="0.01" step="0.01" required value="${item?.amount??''}"></div><div class="field"><label>เดือนที่บันทึก</label><input name="month" type="month" required value="${item?.month||monthNow()}"></div>`;
+ document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop" id="backdrop"><form class="modal" id="itemForm"><h3>${edit?'แก้ไข':'เพิ่ม'}${title}</h3><div class="form-grid">${fields}</div><div class="form-actions"><button type="button" class="btn" id="cancelModal">ยกเลิก</button><button class="btn primary" type="submit">บันทึกข้อมูล</button></div></form></div>`;
+ document.getElementById('cancelModal').onclick=()=>document.getElementById('modalRoot').innerHTML='';
+ document.getElementById('backdrop').onclick=e=>{if(e.target.id==='backdrop')document.getElementById('modalRoot').innerHTML=''};
+ document.getElementById('itemForm').onsubmit=e=>{e.preventDefault();let fd=new FormData(e.target),obj=Object.fromEntries(fd.entries());if(type==='debt'){obj.balance=num(obj.balance);obj.rate=num(obj.rate);obj.payment=num(obj.payment);obj.extra=num(obj.extra)}else obj.amount=num(obj.amount);obj.id=item?.id||crypto.randomUUID();let arr=type==='income'?data.income:type==='expense'?data.expenses:data.debts;let ix=arr.findIndex(x=>x.id===obj.id);if(ix>=0)arr[ix]=obj;else arr.push(obj);document.getElementById('modalRoot').innerHTML='';save();toast('บันทึกข้อมูลแล้ว')};
+}
+function editItem(type,id){let arr=type==='income'?data.income:type==='expense'?data.expenses:data.debts;let x=arr.find(x=>x.id===id);if(x)openModal(type,x)}
+function deleteItem(type,id){if(!confirm('ยืนยันลบรายการนี้?'))return;let key=type==='income'?'income':type==='expense'?'expenses':'debts';data[key]=data[key].filter(x=>x.id!==id);save();toast('ลบรายการแล้ว')}
+document.getElementById('saveSettings').onclick=()=>{data.settings={currency:document.getElementById('currency').value,userName:document.getElementById('userName').value};save();toast('บันทึกการตั้งค่าแล้ว')};
+document.getElementById('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='finance-desk-backup-'+monthNow()+'.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||!Array.isArray(x.income)||!Array.isArray(x.expenses)||!Array.isArray(x.debts))throw Error();data={...blank(),...x};save();toast('นำเข้าข้อมูลแล้ว')}catch(err){alert('ไฟล์ไม่ถูกต้องหรือรูปแบบไม่รองรับ')}e.target.value=''};
+document.getElementById('clearData').onclick=()=>{if(confirm('ต้องการลบข้อมูลทั้งหมดใช่หรือไม่? แนะนำให้ส่งออกข้อมูลสำรองก่อน')){data=blank();save();toast('ล้างข้อมูลแล้ว')}};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

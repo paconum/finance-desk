@@ -1,0 +1,18 @@
+{
+  "name": "Finance Desk - Personal Finance Manager",
+  "short_name": "Finance Desk",
+  "description": "ระบบบริหารรายรับ รายจ่าย และภาระหนี้ส่วนบุคคล",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#14243a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
